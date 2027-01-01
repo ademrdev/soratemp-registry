@@ -1,0 +1,22 @@
+[package]
+name = "outgoing-sqlite-relora"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "SQLite outgoing adapter: Relora models, migrations and repository."
+
+[lints]
+workspace = true
+
+[dependencies]
+application.workspace = true
+domain.workspace = true
+jiff.workspace = true
+relora = { workspace = true, features = ["sqlite"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+outgoing-conformance.workspace = true
+tokio.workspace = true

@@ -1,0 +1,25 @@
+[package]
+name = "outgoing-postgres-relora"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "PostgreSQL outgoing adapter: Relora models, migrations and repository."
+
+[lints]
+workspace = true
+
+[dependencies]
+application.workspace = true
+domain.workspace = true
+jiff.workspace = true
+# `postgres` is Relora's default feature upstream; it is named
+# explicitly here because the workspace table disables defaults
+# so each adapter enables exactly its own backend.
+relora = { workspace = true, features = ["postgres"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+outgoing-conformance.workspace = true
+tokio.workspace = true

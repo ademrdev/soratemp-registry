@@ -1,0 +1,32 @@
+  database-postgres:
+    name: Database (PostgreSQL migrate + adapter conformance)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust 1.101.0
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.101.0
+      - uses: Swatinem/rust-cache@v2
+      - name: Install cargo-nextest
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - name: PostgreSQL adapter conformance tests
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/app_test
+        run: cargo nextest run -p outgoing-postgres-relora --run-ignored only

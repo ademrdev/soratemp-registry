@@ -1,0 +1,136 @@
+id = "sqlite-relora"
+version = "0.1.0"
+category = "database"
+description = "SQLite outgoing adapter on Relora 0.1.2: notes repository, embedded forward-only migrations, migrator/readiness ports, conformance tests. Wires the Sqlite DatabaseConfig variant, loader arm (default backend), .env.example entries and the website match arm. Depends on http-axum because the composition-root arm serves through it; the adapter crate itself depends only on domain/application."
+engine = ">=0.1.0, <0.2.0"
+provides = ["slot:database-sqlite"]
+requires = ["slot:outgoing-adapter", "slot:config", "slot:composition-root", "slot:incoming-http", "slot:justfile-recipes"]
+
+[[depends_on]]
+id = "architecture/hexagonal"
+version = "^0.1.0"
+
+[[depends_on]]
+id = "http-axum"
+version = "^0.1.0"
+
+[[depends_on]]
+id = "quality"
+version = "^0.1.0"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/infrastructure/outgoing/sqlite-relora"
+dest = "crates/infrastructure/outgoing/sqlite-relora"
+ownership = "handed-over"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/config-variant.rs"
+dest = "crates/config/src/lib.rs"
+marker = "sqlite-relora:database-variant"
+anchor = "hexagonal:database-variants"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/config-loader-arm.rs"
+dest = "crates/config/src/loader.rs"
+marker = "sqlite-relora:database-loader-arm"
+anchor = "hexagonal:database-loader-arms"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/config-loader-tests.rs"
+dest = "crates/config/src/loader.rs"
+marker = "sqlite-relora:database-loader-tests"
+anchor = "hexagonal:database-loader-tests"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/website-imports.rs"
+dest = "bins/website/src/main.rs"
+marker = "sqlite-relora:website-imports"
+anchor = "hexagonal:website-imports"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/website-arm.rs"
+dest = "bins/website/src/main.rs"
+marker = "sqlite-relora:website-database-arm"
+anchor = "hexagonal:website-database-arms"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/env.example"
+dest = ".env.example"
+marker = "sqlite-relora:env-vars"
+anchor = "hexagonal:env-vars"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/just-recipes.just"
+dest = "justfile"
+marker = "sqlite-relora:just-recipes"
+anchor = "justfile-recipes"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.members"
+mode = "append-unique"
+value = "crates/infrastructure/outgoing/sqlite-relora"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.outgoing-sqlite-relora"
+mode = "set"
+value = "{ path = \"crates/infrastructure/outgoing/sqlite-relora\" }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.outgoing-conformance"
+mode = "set"
+value = "{ path = \"crates/infrastructure/outgoing/conformance\" }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.jiff"
+mode = "set"
+value = "\"1.1\""
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.relora"
+mode = "set"
+value = "{ version = \"0.1.2\", default-features = false }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "bins/website/Cargo.toml"
+key = "dependencies.outgoing-sqlite-relora"
+mode = "set"
+value = "{ workspace = true }"
+ownership = "shared-structured"
