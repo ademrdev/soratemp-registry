@@ -1,0 +1,61 @@
+id = "sveltekit-web"
+version = "0.2.1"
+category = "web"
+description = "SvelteKit static SPA in web/: notes feature UI over the typed API client, generated ts-rs types committed under src/lib/api/generated, Playwright e2e (web/playwright.config.ts, web/e2e/) against the real website binary serving the embedded SPA, with `just e2e`/`just e2e-serve` recipes and an e2e CI job. Run `pnpm install` in web/ after generating (dependencies are not vendored); `just build` embeds the static build into the website binary. Option ui (select shadcn|plain, default shadcn): shadcn is the shadcn-svelte primitives + Tailwind as before; plain is the same notes UI in hand-written CSS with native elements and no shadcn/bits-ui/lucide/Tailwind dependencies and no components.json. The e2e serve recipe assumes the sqlite-relora wiring (throwaway SQLite database); adjust it for postgres-relora. One-time: `pnpm exec playwright install chromium` in web/ before `just e2e`. 0.2.1: e2e-serve honours CARGO_TARGET_DIR instead of assuming ./target."
+engine = ">=0.1.0, <0.2.0"
+provides = ["slot:web-frontend"]
+requires = ["slot:incoming-http", "slot:ci-jobs", "slot:justfile-recipes"]
+next_steps = ["cd web && pnpm install", "cd web && pnpm exec playwright install chromium   # one-time, for just e2e"]
+
+[[options]]
+name = "ui"
+type = "select"
+default = "shadcn"
+choices = ["shadcn", "plain"]
+prompt = "UI kit: shadcn (shadcn-svelte + Tailwind) or plain (hand-written CSS, no component library)?"
+
+[[depends_on]]
+id = "http-axum"
+version = ">=0.1.0, <1.0.0"
+
+[[depends_on]]
+id = "quality"
+version = ">=0.1.0, <1.0.0"
+
+[[ops]]
+kind = "copy"
+source = "files/web-shared"
+dest = "web"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/web-shadcn"
+dest = "web"
+ownership = "handed-over"
+when = "ui=shadcn"
+
+[[ops]]
+kind = "copy"
+source = "files/web-plain"
+dest = "web"
+ownership = "handed-over"
+when = "ui=plain"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/ci-jobs.yml"
+dest = ".github/workflows/ci.yml"
+marker = "sveltekit-web:ci-jobs"
+anchor = "ci-jobs"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/just-recipes.just"
+dest = "justfile"
+marker = "sveltekit-web:just-recipes"
+anchor = "justfile-recipes"
+comment = "#"
+ownership = "shared-structured"

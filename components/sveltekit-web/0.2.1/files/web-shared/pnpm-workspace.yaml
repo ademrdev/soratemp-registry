@@ -1,0 +1,11 @@
+# pnpm settings for this package (pnpm 11+ reads supply-chain settings here,
+# not from .npmrc). minimumReleaseAge quarantines freshly published versions
+# for a day; use minimumReleaseAgeExclude for an urgent security patch.
+minimumReleaseAge: 1440
+# svelte 5.64.0 was published 2026-12-30, inside the quarantine window when
+# this template was scaffolded; the exclusion is exact-version only and can
+# be removed once the version is older than a day.
+minimumReleaseAgeExclude:
+  - svelte@5.64.0
+# No dependency needs a build script (Vite 8 uses Rolldown, not esbuild).
+# If one ever does, allow it explicitly here: allowBuilds: { <pkg>: true }
