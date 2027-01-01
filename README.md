@@ -20,6 +20,7 @@ soratemp init my-app \
   --add quality@0.1.0 --add http-axum --add sqlite-relora --add sveltekit-web
 cd my-app
 cp .env.example .env
+just migrate        # apply database migrations (cli binary)
 just dev-api        # API on 127.0.0.1:3000
 cd web && pnpm install && pnpm dev   # frontend, /api proxied
 ```
@@ -40,8 +41,9 @@ soratemp generate adapter email-lettre outgoing
 | `quality` | quality | CI + justfile skeletons with anchors, cargo-deny/clippy/toolchain config, `AGENTS.md`, `docs/` skeleton, docs checker. 0.2.0 adds a typos spell-check job + recipe. |
 | `architecture/hexagonal` | architecture | Domain/application/config crates, website composition root, notes example slice in the core, ADR 0001, architecture checker, `generate adapter`. Provides the adapter/config/composition-root slots other components wire into. |
 | `http-axum` | http | Axum incoming adapter: notes JSON API, health/readiness, RFC 9457 problem+json, auth seam, ts-rs types, embedded static serving. |
-| `sqlite-relora` | database | SQLite outgoing adapter (Relora): repository, migrations, conformance tests; default backend, no external service. |
-| `postgres-relora` | database | PostgreSQL outgoing adapter (Relora): repository, migrations, CI database job. Coexists with SQLite; `APP_DATABASE_KIND` selects. |
+| `cli-clap` | cli | Clap CLI incoming adapter + `cli` composition-root binary: `migrate`, `migrate status`, `seed`, notes commands; `just migrate`/`migrate-status`/`seed` recipes. Database components depend on it and wire their arm in, so you rarely add it by hand. |
+| `sqlite-relora` | database | SQLite outgoing adapter (Relora): repository, migrations, conformance tests; default backend, no external service. Pulls in `cli-clap` (0.2.0) so migrations are runnable. |
+| `postgres-relora` | database | PostgreSQL outgoing adapter (Relora): repository, migrations, CI database job. Coexists with SQLite; `APP_DATABASE_KIND` selects. Pulls in `cli-clap` (0.2.0) so migrations are runnable. |
 | `sveltekit-web` | web | SvelteKit static SPA in `web/` over the typed API client. Run `pnpm install` in `web/` after generating. |
 
 The notes example is one vertical slice split honestly across the
@@ -50,10 +52,10 @@ first real feature; do not build on top of it. There is no
 `example = false` option in these versions — the slice is the core's
 content, and removing it is a deliberate edit, not a toggle.
 
-Known gaps in this version set: no CLI/migrate component yet
-(migrations are explicit via the adapter migrator types and tests;
-the website never migrates on startup), and no Playwright e2e in
-`sveltekit-web`.
+Migrations are explicit: `just migrate` (the `cli` binary) applies
+them and the website never migrates on startup; it reports
+not-ready while migrations are pending. Known gap in this version
+set: no Playwright e2e in `sveltekit-web`.
 
 ## How composition works
 

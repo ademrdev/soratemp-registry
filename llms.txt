@@ -19,7 +19,10 @@
 
 - Fields: id, version, category, description, engine range,
   provides/requires capability slots, options, depends_on, ops,
-  generators.
+  generators, next_steps (list of command strings shown after
+  init/add; identical strings across components dedupe).
+  Generator args may declare format: kebab-case | snake_case |
+  identifier.
 - Op kinds: copy (tool-owned | handed-over | shared-structured),
   marker-block (insert at a seeded `soratemp:anchor` line; marker ids
   prefixed with the component id), toml-key (append-unique | set),
@@ -35,15 +38,21 @@
 - quality (0.1.0, 0.2.0): CI/justfile skeletons + anchors, deny/
   clippy/toolchain config, AGENTS.md, docs skeleton. 0.2.0 adds typos
   CI job and recipe inside its marker blocks.
-- architecture/hexagonal: domain/application/config crates, website
-  composition root, notes slice core, ADR 0001, architecture checker,
-  generate adapter. Provides slot:incoming-adapter,
-  slot:outgoing-adapter, slot:config, slot:composition-root.
+- architecture/hexagonal (0.2.0): domain/application/config crates,
+  website composition root, notes slice core, ADR 0001, architecture
+  checker, generate adapter (name arg format kebab-case). Provides
+  slot:incoming-adapter, slot:outgoing-adapter, slot:config,
+  slot:composition-root.
 - http-axum: Axum incoming adapter, problem+json, ts-rs types,
   embed-web. Provides slot:incoming-http.
-- sqlite-relora / postgres-relora: Relora outgoing adapters with
-  migrations and conformance tests; wire config variant, loader arm,
-  .env.example and website match arm. Both can coexist.
+- cli-clap: clap CLI incoming adapter + cli composition-root binary
+  (migrate, migrate status, seed, notes commands; just recipes).
+  Provides slot:incoming-cli, slot:cli-composition-root and the
+  cli-clap:cli-imports / cli-clap:cli-database-arms anchors.
+- sqlite-relora / postgres-relora (0.2.0): Relora outgoing adapters
+  with migrations and conformance tests; wire config variant, loader
+  arm, .env.example, website match arm and cli match arm. Both can
+  coexist. Depend on cli-clap so `just migrate` applies migrations.
 - sveltekit-web: SvelteKit SPA in web/; user runs pnpm install.
 
 ## Rules for agents
