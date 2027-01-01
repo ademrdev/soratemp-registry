@@ -1,6 +1,7 @@
 # Soratemp registry
 
-The external component registry for [Soratemp](../soratemp): static
+The external component registry for
+[Soratemp](https://github.com/ademrdev/soratemp): static
 files only — an `index.json` plus versioned, declarative components
 that the Soratemp CLI composes into a project. No server, no code
 execution: a component is a `component.toml` manifest declaring file
@@ -9,10 +10,12 @@ payload, and every file is SHA-256 checksummed in the index.
 
 ## Try it
 
-Point the CLI at this directory as a `file://` registry:
+This is the CLI's default registry, so no flag is needed
+(`--registry file:///path/to/soratemp-registry` uses a local checkout
+instead):
 
 ```sh
-soratemp init my-app --registry file:///path/to/soratemp-registry \
+soratemp init my-app \
   --architecture architecture/hexagonal \
   --add quality@0.1.0 --add http-axum --add sqlite-relora --add sveltekit-web
 cd my-app
@@ -77,3 +80,8 @@ and required — exactly one architecture per project.
 See `AGENTS.md`. Short version: published versions are immutable,
 add a new version directory, run `python3 tools/build_index.py`,
 commit the regenerated `index.json` with it.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). Components copied into a generated
+project become part of that project under the same terms.
