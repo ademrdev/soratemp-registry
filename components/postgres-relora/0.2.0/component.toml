@@ -1,0 +1,176 @@
+id = "postgres-relora"
+version = "0.2.0"
+category = "database"
+description = "PostgreSQL outgoing adapter on Relora 0.1.2: notes repository, embedded forward-only migrations, migrator/readiness ports, conformance tests. Conformance tests are ignored without DATABASE_URL; the CI database job runs them against a service container. Wires the Postgres DatabaseConfig variant, loader arm, .env.example entries, the website match arm and the cli match arm; coexists with sqlite-relora, selected by APP_DATABASE_KIND. Depends on cli-clap so `just migrate` can apply migrations, and on http-axum because the website arm serves through it; the adapter crate itself depends only on domain/application."
+engine = ">=0.1.0, <0.2.0"
+provides = ["slot:database-postgres"]
+requires = ["slot:outgoing-adapter", "slot:config", "slot:composition-root", "slot:incoming-http", "slot:incoming-cli", "slot:cli-composition-root", "slot:justfile-recipes"]
+next_steps = ["just migrate   # apply database migrations"]
+
+[[depends_on]]
+id = "architecture/hexagonal"
+version = ">=0.1.0, <1.0.0"
+
+[[depends_on]]
+id = "http-axum"
+version = ">=0.1.0, <1.0.0"
+
+[[depends_on]]
+id = "quality"
+version = ">=0.1.0, <1.0.0"
+
+[[depends_on]]
+id = "cli-clap"
+version = ">=0.1.0, <1.0.0"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/infrastructure/outgoing/postgres-relora"
+dest = "crates/infrastructure/outgoing/postgres-relora"
+ownership = "handed-over"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/config-variant.rs"
+dest = "crates/config/src/lib.rs"
+marker = "postgres-relora:database-variant"
+anchor = "hexagonal:database-variants"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/config-loader-arm.rs"
+dest = "crates/config/src/loader.rs"
+marker = "postgres-relora:database-loader-arm"
+anchor = "hexagonal:database-loader-arms"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/config-loader-tests.rs"
+dest = "crates/config/src/loader.rs"
+marker = "postgres-relora:database-loader-tests"
+anchor = "hexagonal:database-loader-tests"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/website-imports.rs"
+dest = "bins/website/src/main.rs"
+marker = "postgres-relora:website-imports"
+anchor = "hexagonal:website-imports"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/website-arm.rs"
+dest = "bins/website/src/main.rs"
+marker = "postgres-relora:website-database-arm"
+anchor = "hexagonal:website-database-arms"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/env.example"
+dest = ".env.example"
+marker = "postgres-relora:env-vars"
+anchor = "hexagonal:env-vars"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/just-recipes.just"
+dest = "justfile"
+marker = "postgres-relora:just-recipes"
+anchor = "justfile-recipes"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/ci-jobs.yml"
+dest = ".github/workflows/ci.yml"
+marker = "postgres-relora:ci-jobs"
+anchor = "ci-jobs"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.members"
+mode = "append-unique"
+value = "crates/infrastructure/outgoing/postgres-relora"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.outgoing-postgres-relora"
+mode = "set"
+value = "{ path = \"crates/infrastructure/outgoing/postgres-relora\" }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.outgoing-conformance"
+mode = "set"
+value = "{ path = \"crates/infrastructure/outgoing/conformance\" }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.jiff"
+mode = "set"
+value = "\"1.1\""
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.relora"
+mode = "set"
+value = "{ version = \"0.1.2\", default-features = false }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "bins/website/Cargo.toml"
+key = "dependencies.outgoing-postgres-relora"
+mode = "set"
+value = "{ workspace = true }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/cli-imports.rs"
+dest = "bins/cli/src/main.rs"
+marker = "postgres-relora:cli-imports"
+anchor = "cli-clap:cli-imports"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/cli-arm.rs"
+dest = "bins/cli/src/main.rs"
+marker = "postgres-relora:cli-database-arm"
+anchor = "cli-clap:cli-database-arms"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "bins/cli/Cargo.toml"
+key = "dependencies.outgoing-postgres-relora"
+mode = "set"
+value = "{ workspace = true }"
+ownership = "shared-structured"

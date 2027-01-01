@@ -177,7 +177,7 @@
     {
       "id": "postgres-relora",
       "category": "database",
-      "description": "PostgreSQL outgoing adapter on Relora 0.1.2: notes repository, embedded forward-only migrations, migrator/readiness ports, conformance tests (ignored without DATABASE_URL; CI database job runs them against a service container). Wires the Postgres DatabaseConfig variant, loader arm, .env.example entries and the website match arm; coexists with sqlite-relora, selected by APP_DATABASE_KIND. Depends on http-axum because the composition-root arm serves through it; the adapter crate itself depends only on domain/application.",
+      "description": "PostgreSQL outgoing adapter on Relora 0.1.2: notes repository, embedded forward-only migrations, migrator/readiness ports, conformance tests. Conformance tests are ignored without DATABASE_URL; the CI database job runs them against a service container. Wires the Postgres DatabaseConfig variant, loader arm, .env.example entries, the website match arm and the cli match arm; coexists with sqlite-relora, selected by APP_DATABASE_KIND. Depends on cli-clap so `just migrate` can apply migrations, and on http-axum because the website arm serves through it; the adapter crate itself depends only on domain/application.",
       "versions": [
         {
           "version": "0.1.0",
@@ -185,6 +185,37 @@
           "files": {
             "component.toml": "5fa70a7a30257ec9f9ede5688578e41e55f59f554aa16947105f674f8550080e",
             "files/blocks/ci-jobs.yml": "58be040fddb704547fb78b88597e59f386f9d54e544dfbbe48b0f47858eb9cc0",
+            "files/blocks/config-loader-arm.rs": "c0588e5e66abdde272a42f88fd8438ba79dd2803e4ea953717bc232b9e0a537f",
+            "files/blocks/config-loader-tests.rs": "5527668dca28cd328c5588b72eba23953c5f69b1400eaa3a6a8f63763bc16786",
+            "files/blocks/config-variant.rs": "6613669646f6347fad734dc578e35929f2f72d97a7693ccdd994358544fc9f68",
+            "files/blocks/env.example": "a567fee50430330fa327e42c1f138e9418a3d1eac954b465b402f2b8e01b191e",
+            "files/blocks/just-recipes.just": "0e02dd6323e73318a13850d72efd0bc1c5133d86f85c855726af94d80a7b0a9c",
+            "files/blocks/website-arm.rs": "20ca951dc8fbb075ebb74a633f2645f1f1c934849c6fbbf25a1271fa52038030",
+            "files/blocks/website-imports.rs": "c67cf62b2197d5d652ff44210b8f5ad1b34fea7f21f40b1979c36a0b7b15b409",
+            "files/crates/infrastructure/outgoing/postgres-relora/Cargo.toml": "0e8774e2ac23a30423260f350441c8bc5fa65a7b91710ef9a33edafd263212c6",
+            "files/crates/infrastructure/outgoing/postgres-relora/migrations/20261231050000_create_notes.down.sql": "8a8427485a610b8e78f3ea2c68c2f9ce79d66eeaa06e8077f9931c04d5c14cfb",
+            "files/crates/infrastructure/outgoing/postgres-relora/migrations/20261231050000_create_notes.up.sql": "c381949aca2fe21578bb36424da317386f290c19fcf9a48fe74baea70c6fff7f",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/errors/adapter_error.rs": "7b991cae490ed510b138e9af0e9f1f50a2f7c28b779d96e6c4593cf5023308bd",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/errors/map_relora_error.rs": "2422fda00163482fe158c6b015c1660f9b3dbcb8f32c27b8b7eb3bc1c0e871e9",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/errors/mod.rs": "e710c34ba11662f9cd70db3064d2ed826a25896b6435b329f76f78d504cddc51",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/lib.rs": "356def1f75d7643885fb84fe49f4e7b10598e40e7aa659a6c17907559e43ffb9",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/migrators/mod.rs": "337895d6194146c52c72f993078b71252d20ca40d9dddac613a122e9cc9ce8e4",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/migrators/postgres_migrator.rs": "db18168f984052c2627eedcb40bec9e0a0d2e15be3cf33b31593b7f0d4cc0745",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/records/mod.rs": "588f66be4069bae4930772700fcb5478006373f18090b8c8f0c80981f74a9e8b",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/records/note_record.rs": "77372ad134d5fd8fbbf87f475f1fef3ff3ff9aa18402fe3612b4ca9d93146fad",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/repositories/mod.rs": "9bd2a6bec68b8e5b5c91eb11f38e68520155fdabcbf5b27685289a68ed792d31",
+            "files/crates/infrastructure/outgoing/postgres-relora/src/repositories/postgres_note_repository.rs": "9147f8026e23fd9e53ceba0cc815ea557341876bffa9dc1d9bd0170b51362a60",
+            "files/crates/infrastructure/outgoing/postgres-relora/tests/note_repository_conformance.rs": "298bf008d7e9a33d9694f19b5889a121c7f47fdc5df78b5110efc88d93c0e475"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "path": "components/postgres-relora/0.2.0",
+          "files": {
+            "component.toml": "ea9f7425df091f18db1d7008dd9582a2039a57a441e42ff10c8b15fa90d92c6e",
+            "files/blocks/ci-jobs.yml": "58be040fddb704547fb78b88597e59f386f9d54e544dfbbe48b0f47858eb9cc0",
+            "files/blocks/cli-arm.rs": "3e3630f0af6476e1b9bd1b90b44cdbac657ddc73d8e98b3e159f86166c81c5a1",
+            "files/blocks/cli-imports.rs": "c67cf62b2197d5d652ff44210b8f5ad1b34fea7f21f40b1979c36a0b7b15b409",
             "files/blocks/config-loader-arm.rs": "c0588e5e66abdde272a42f88fd8438ba79dd2803e4ea953717bc232b9e0a537f",
             "files/blocks/config-loader-tests.rs": "5527668dca28cd328c5588b72eba23953c5f69b1400eaa3a6a8f63763bc16786",
             "files/blocks/config-variant.rs": "6613669646f6347fad734dc578e35929f2f72d97a7693ccdd994358544fc9f68",
@@ -262,13 +293,43 @@
     {
       "id": "sqlite-relora",
       "category": "database",
-      "description": "SQLite outgoing adapter on Relora 0.1.2: notes repository, embedded forward-only migrations, migrator/readiness ports, conformance tests. Wires the Sqlite DatabaseConfig variant, loader arm (default backend), .env.example entries and the website match arm. Depends on http-axum because the composition-root arm serves through it; the adapter crate itself depends only on domain/application.",
+      "description": "SQLite outgoing adapter on Relora 0.1.2: notes repository, embedded forward-only migrations, migrator/readiness ports, conformance tests. Wires the Sqlite DatabaseConfig variant, loader arm (default backend), .env.example entries, the website match arm and the cli match arm. Depends on cli-clap so `just migrate` can apply migrations, and on http-axum because the website arm serves through it; the adapter crate itself depends only on domain/application.",
       "versions": [
         {
           "version": "0.1.0",
           "path": "components/sqlite-relora/0.1.0",
           "files": {
             "component.toml": "7c4b0d9475c7fe04e9e7857175db49beac1d7d984035e0f67951ad102fa48f9b",
+            "files/blocks/config-loader-arm.rs": "4de4229a789082ec15f264fa02b608af89d3b43b869016d1b62684d7c6032c39",
+            "files/blocks/config-loader-tests.rs": "bc4187bf7c6a3dd8b561e7e2189d16a72d5abb07ffe22958ebd8914cc693d889",
+            "files/blocks/config-variant.rs": "028c91aef97d8bf9598f1b65f6be846a7be69e5a47402d43f1e7d74002476022",
+            "files/blocks/env.example": "3bfe090aad94de449f134040cd1c74f863c668938bb494efcd5f46076c61ffe3",
+            "files/blocks/just-recipes.just": "3c3f896b76373f45a13a0930213fa7c15d723df8a2dd1659d6cf1fb6089199fc",
+            "files/blocks/website-arm.rs": "79e50d06d44e0d55a0697bfd6cb8bde04712f4980c7af9727f6d4fcccb7cfb95",
+            "files/blocks/website-imports.rs": "072ba8a9bd3542e089387f2a676c1ab4ed8f0c0180f30cc85107cbc5b34f6644",
+            "files/crates/infrastructure/outgoing/sqlite-relora/Cargo.toml": "e36ae0bc508bf63dd96e849d3e0dd3d42739cdca5b89ae060be66941decacc47",
+            "files/crates/infrastructure/outgoing/sqlite-relora/migrations/20261231050000_create_notes.down.sql": "8a8427485a610b8e78f3ea2c68c2f9ce79d66eeaa06e8077f9931c04d5c14cfb",
+            "files/crates/infrastructure/outgoing/sqlite-relora/migrations/20261231050000_create_notes.up.sql": "e7e7f933e674c792f9f4909f2cb88770d1d1baa9d7ba997bdd3a66e088ec9110",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/errors/adapter_error.rs": "38be10a76fa9831c20f4a9dfabdf5202b4a9c7d1adf75de827008be3fe5a96e6",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/errors/map_relora_error.rs": "2422fda00163482fe158c6b015c1660f9b3dbcb8f32c27b8b7eb3bc1c0e871e9",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/errors/mod.rs": "e710c34ba11662f9cd70db3064d2ed826a25896b6435b329f76f78d504cddc51",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/lib.rs": "7187b29ec14a612f9a48cb19f00dfa1b1e018c519777be80a09ea00b39e71703",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/migrators/mod.rs": "f8c1dc74e698d9fc3460c3bd166d491e7e4ed7b5024b79e4003f1726336c2d0b",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/migrators/sqlite_migrator.rs": "f2c29a9de09c5768259c3acd763eff331a3b86d03ffdbadec01eabd125496fbb",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/records/mod.rs": "588f66be4069bae4930772700fcb5478006373f18090b8c8f0c80981f74a9e8b",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/records/note_record.rs": "9f2d05ec6306a18869be59de06d5280f5757bab655d5420f1c1a5b87405c4c11",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/repositories/mod.rs": "412af104fa5cabe1d4cf1d7e7aa91834ae479d232d9a78312ea0d3722af57bf6",
+            "files/crates/infrastructure/outgoing/sqlite-relora/src/repositories/sqlite_note_repository.rs": "919487526029630474d1801078f044973162293928def657668011c61300b654",
+            "files/crates/infrastructure/outgoing/sqlite-relora/tests/note_repository_conformance.rs": "efda00387087bf879bda05206bd24ae74bae9b0bc42dda79b8ed886eccd44d63"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "path": "components/sqlite-relora/0.2.0",
+          "files": {
+            "component.toml": "61d9bdd5879391646d33c5d5c80601b78b343dda79ffb23229c20c666f3c733b",
+            "files/blocks/cli-arm.rs": "f8b3d86b0da7265a514e397202065fe9a956dda90744b4c450ce6d805a20672f",
+            "files/blocks/cli-imports.rs": "072ba8a9bd3542e089387f2a676c1ab4ed8f0c0180f30cc85107cbc5b34f6644",
             "files/blocks/config-loader-arm.rs": "4de4229a789082ec15f264fa02b608af89d3b43b869016d1b62684d7c6032c39",
             "files/blocks/config-loader-tests.rs": "bc4187bf7c6a3dd8b561e7e2189d16a72d5abb07ffe22958ebd8914cc693d889",
             "files/blocks/config-variant.rs": "028c91aef97d8bf9598f1b65f6be846a7be69e5a47402d43f1e7d74002476022",
