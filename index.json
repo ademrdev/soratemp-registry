@@ -92,6 +92,39 @@
       ]
     },
     {
+      "id": "cli-clap",
+      "category": "cli",
+      "description": "Clap CLI incoming adapter and the cli composition-root binary: migrate, migrate status, seed and notes commands. Database components depend on this component and wire their match arm into bins/cli, so migrations are runnable with `just migrate`; without a database component the binary exits naming the missing piece. Provides the cli imports/database-arms anchors database components insert into, plus the migrate/migrate-status/seed just recipes. The notes subcommands are part of the removable example slice; migrate/seed are operator infrastructure to keep.",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "path": "components/cli-clap/0.1.0",
+          "files": {
+            "component.toml": "32bd800f8d2aa4d4ebc3d0ad433d08ef99ea71f9f6e08c4b327969d586ef76fc",
+            "files/bins/cli/Cargo.toml": "5cfabb18d453ee1e69af415f04245a02d82bfaa38c883d830ee763c87a4b2708",
+            "files/bins/cli/src/main.rs": "4f5460e61897fb9a38863fcabb40aac655d5da14344f79e749e9e029551912e5",
+            "files/blocks/just-recipes.just": "e9abfbf087521a84fe0b45c2e4c9d1c506217ce4d8b99d8b093e9c60b0853374",
+            "files/crates/infrastructure/incoming/cli-clap/Cargo.toml": "56dff074eb77b82b5b6346a33314a360da896ad62835dfe3ff67d80a39c45d45",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/create_note.rs": "6af700f5f362107bce9f0a1924b918e155a61d13b4e51fbd96e8afba59437877",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/delete_note.rs": "834072575331626184518734abefce343f638bebcf05581c111a70d5cd33f703",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/get_note.rs": "c808f67e17933c243a8e425ce6621dcb89353be5516ca69d15db98648eb095a8",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/list_notes.rs": "da53c660e079d3e6ed6ed316c43540e44a88749910590bf4dcb3c094ede26a6e",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/migrate.rs": "c0bab464bc9a76d69b98a7bdd9f3b7c233812ff0c50b26bb93bac2c84e18eda1",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/migrate_status.rs": "cd8b7b6f0e36133c674fd19653f44e0cf27120ccfa616a021d3fd903db1fbb80",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/mod.rs": "be28ecb9121e15aaffd32b7538432b005ec589d5aa1ce5d8203a89e8696691d1",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/seed.rs": "7c7f55de09be4bb38e1b9d9b119e2503855af662c8f448b7c6c590a863a57909",
+            "files/crates/infrastructure/incoming/cli-clap/src/commands/update_note.rs": "ef265b6a6e744e6c0a583f52e68800ccd6fac3c387fa4712cdf9aa8cf4d67dd2",
+            "files/crates/infrastructure/incoming/cli-clap/src/lib.rs": "0a0c2ebf5485f3818cd60d9b2483f28e7fac588ac908f73894dd9267d84aff4c",
+            "files/crates/infrastructure/incoming/cli-clap/src/types/cli.rs": "82bad0aeab336954577c068feb0a46aaa6054020bf5e04d10ff85e6a10ad47b6",
+            "files/crates/infrastructure/incoming/cli-clap/src/types/cli_error.rs": "a41143cce039710894695fabc584ef6d825f17ca1d4c7540efcd579f3e67752f",
+            "files/crates/infrastructure/incoming/cli-clap/src/types/mod.rs": "274a0c6ab53a617f1080824f4ab333348ee25b44429ed7abdedfbd3e05f777f5",
+            "files/crates/infrastructure/incoming/cli-clap/src/types/note_output.rs": "9d884edd0a5161a9d8bcd030831698dc18bcf0a1d3117566ace9b16971b36c57",
+            "files/crates/infrastructure/incoming/cli-clap/tests/cli.rs": "628f3e52d6bdcddf065fd60d12209cbbdb7619c4e5e2fe72b44717d5e0cbb362"
+          }
+        }
+      ]
+    },
+    {
       "id": "http-axum",
       "category": "http",
       "description": "Axum HTTP incoming adapter: notes JSON API, health and readiness endpoints, RFC 9457 problem+json errors with correlation IDs, auth seam, ts-rs DTO types, and embedded SvelteKit static serving behind the embed-web feature. Wires its imports into the website composition root; a database component supplies the match arm that calls serve().",

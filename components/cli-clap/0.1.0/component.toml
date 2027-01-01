@@ -1,0 +1,83 @@
+id = "cli-clap"
+version = "0.1.0"
+category = "cli"
+description = "Clap CLI incoming adapter and the cli composition-root binary: migrate, migrate status, seed and notes commands. Database components depend on this component and wire their match arm into bins/cli, so migrations are runnable with `just migrate`; without a database component the binary exits naming the missing piece. Provides the cli imports/database-arms anchors database components insert into, plus the migrate/migrate-status/seed just recipes. The notes subcommands are part of the removable example slice; migrate/seed are operator infrastructure to keep."
+engine = ">=0.1.0, <0.2.0"
+provides = ["slot:incoming-cli", "slot:cli-composition-root"]
+requires = ["slot:incoming-adapter", "slot:config", "slot:justfile-recipes"]
+next_steps = ["cp .env.example .env", "just migrate   # apply database migrations"]
+
+[[depends_on]]
+id = "architecture/hexagonal"
+version = ">=0.1.0, <1.0.0"
+
+[[depends_on]]
+id = "quality"
+version = ">=0.1.0, <1.0.0"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/infrastructure/incoming/cli-clap"
+dest = "crates/infrastructure/incoming/cli-clap"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/bins/cli/Cargo.toml"
+dest = "bins/cli/Cargo.toml"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "copy"
+source = "files/bins/cli/src/main.rs"
+dest = "bins/cli/src/main.rs"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/just-recipes.just"
+dest = "justfile"
+marker = "cli-clap:just-recipes"
+anchor = "justfile-recipes"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.members"
+mode = "append-unique"
+value = "crates/infrastructure/incoming/cli-clap"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.members"
+mode = "append-unique"
+value = "bins/cli"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.incoming-cli-clap"
+mode = "set"
+value = "{ path = \"crates/infrastructure/incoming/cli-clap\" }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.application"
+mode = "set"
+value = "{ path = \"crates/application\" }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.clap"
+mode = "set"
+value = "{ version = \"4.6\", features = [\"derive\"] }"
+ownership = "shared-structured"

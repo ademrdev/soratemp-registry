@@ -1,0 +1,21 @@
+[package]
+name = "incoming-cli-clap"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "CLI incoming adapter: clap commands over the application core."
+
+[lints]
+workspace = true
+
+[dependencies]
+application.workspace = true
+clap.workspace = true
+domain.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+clap.workspace = true
+tokio.workspace = true

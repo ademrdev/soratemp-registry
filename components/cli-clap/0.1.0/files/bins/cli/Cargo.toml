@@ -1,0 +1,19 @@
+[package]
+name = "cli"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "CLI binary: composition root wiring config, adapters and the CLI adapter."
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+application.workspace = true
+config.workspace = true
+domain.workspace = true
+incoming-cli-clap.workspace = true
+tokio.workspace = true
