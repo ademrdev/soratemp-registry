@@ -1,0 +1,11 @@
+# Package managers
+pnpm-lock.yaml
+
+# Build output and generated files
+build
+.svelte-kit
+src/lib/api/generated
+
+# Test output
+test-results
+playwright-report

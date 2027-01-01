@@ -38,11 +38,13 @@
 - quality (0.1.0, 0.2.0): CI/justfile skeletons + anchors, deny/
   clippy/toolchain config, AGENTS.md, docs skeleton. 0.2.0 adds typos
   CI job and recipe inside its marker blocks.
-- architecture/hexagonal (0.2.0): domain/application/config crates,
-  website composition root, notes slice core, ADR 0001, architecture
-  checker, generate adapter (name arg format kebab-case). Provides
-  slot:incoming-adapter, slot:outgoing-adapter, slot:config,
-  slot:composition-root.
+- architecture/hexagonal (0.3.0): domain/application/config crates,
+  website composition root, ADR 0001, architecture checker, generate
+  adapter (name arg format kebab-case). Option example (bool, default
+  true): notes slice core; false = empty core that compiles with
+  quality only (http/database/cli/web components implement the slice
+  and need example=true). Provides slot:incoming-adapter,
+  slot:outgoing-adapter, slot:config, slot:composition-root.
 - http-axum: Axum incoming adapter, problem+json, ts-rs types,
   embed-web. Provides slot:incoming-http.
 - cli-clap: clap CLI incoming adapter + cli composition-root binary
@@ -53,7 +55,12 @@
   with migrations and conformance tests; wire config variant, loader
   arm, .env.example, website match arm and cli match arm. Both can
   coexist. Depend on cli-clap so `just migrate` applies migrations.
-- sveltekit-web: SvelteKit SPA in web/; user runs pnpm install.
+- sveltekit-web (0.2.0): SvelteKit SPA in web/; user runs pnpm
+  install. Option ui (select shadcn|plain, default shadcn): plain =
+  hand-written CSS, no shadcn/bits-ui/lucide/Tailwind, no
+  components.json. Playwright e2e against the real website binary
+  (just e2e / e2e-serve recipes, e2e CI job; serve recipe assumes
+  sqlite-relora wiring).
 
 ## Rules for agents
 

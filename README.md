@@ -39,23 +39,30 @@ soratemp generate adapter email-lettre outgoing
 | Id | Category | What it gives you |
 | --- | --- | --- |
 | `quality` | quality | CI + justfile skeletons with anchors, cargo-deny/clippy/toolchain config, `AGENTS.md`, `docs/` skeleton, docs checker. 0.2.0 adds a typos spell-check job + recipe. |
-| `architecture/hexagonal` | architecture | Domain/application/config crates, website composition root, notes example slice in the core, ADR 0001, architecture checker, `generate adapter`. Provides the adapter/config/composition-root slots other components wire into. |
+| `architecture/hexagonal` | architecture | Domain/application/config crates, website composition root, notes example slice in the core (0.3.0: option `example`, default `true`; `false` = empty core, see below), ADR 0001, architecture checker, `generate adapter`. Provides the adapter/config/composition-root slots other components wire into. |
 | `http-axum` | http | Axum incoming adapter: notes JSON API, health/readiness, RFC 9457 problem+json, auth seam, ts-rs types, embedded static serving. |
 | `cli-clap` | cli | Clap CLI incoming adapter + `cli` composition-root binary: `migrate`, `migrate status`, `seed`, notes commands; `just migrate`/`migrate-status`/`seed` recipes. Database components depend on it and wire their arm in, so you rarely add it by hand. |
 | `sqlite-relora` | database | SQLite outgoing adapter (Relora): repository, migrations, conformance tests; default backend, no external service. Pulls in `cli-clap` (0.2.0) so migrations are runnable. |
 | `postgres-relora` | database | PostgreSQL outgoing adapter (Relora): repository, migrations, CI database job. Coexists with SQLite; `APP_DATABASE_KIND` selects. Pulls in `cli-clap` (0.2.0) so migrations are runnable. |
-| `sveltekit-web` | web | SvelteKit static SPA in `web/` over the typed API client. Run `pnpm install` in `web/` after generating. |
+| `sveltekit-web` | web | SvelteKit static SPA in `web/` over the typed API client; Playwright e2e against the real binary (`just e2e`, CI job). 0.2.0: option `ui` (`shadcn` default, or `plain` hand-written CSS with no component library). Run `pnpm install` in `web/` after generating. |
 
 The notes example is one vertical slice split honestly across the
 architecture, HTTP, database and web components: replace it with your
-first real feature; do not build on top of it. There is no
-`example = false` option in these versions — the slice is the core's
-content, and removing it is a deliberate edit, not a toggle.
+first real feature; do not build on top of it. Since
+`architecture/hexagonal` 0.3.0 you can also start without it:
+`--option architecture/hexagonal.example=false` generates an empty
+core (operational ports, `Actor`, generic `AppError`) that compiles
+clean with `quality`. Scope limit: the HTTP, database, CLI and web
+components implement the notes slice and assume its types exist, so
+`example = false` is for hexagonal+quality plus your own first
+slice, not for those adapters.
 
 Migrations are explicit: `just migrate` (the `cli` binary) applies
 them and the website never migrates on startup; it reports
-not-ready while migrations are pending. Known gap in this version
-set: no Playwright e2e in `sveltekit-web`.
+not-ready while migrations are pending. `just e2e` runs the
+Playwright suite against the real website binary (embedded SPA,
+throwaway SQLite database; one-time `pnpm exec playwright install
+chromium` in `web/`).
 
 ## How composition works
 
