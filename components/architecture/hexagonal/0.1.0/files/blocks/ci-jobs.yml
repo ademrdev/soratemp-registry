@@ -1,0 +1,11 @@
+  architecture:
+    name: Architecture (dependency allowlist, banned patterns)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust 1.101.0 (cargo metadata for the allowlist)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.101.0
+      - name: Architecture checks
+        run: python3 scripts/check-architecture.py

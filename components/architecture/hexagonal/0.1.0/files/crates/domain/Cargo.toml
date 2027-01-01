@@ -1,0 +1,14 @@
+[package]
+name = "domain"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Pure domain types and rules. No I/O, no framework dependencies."
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true

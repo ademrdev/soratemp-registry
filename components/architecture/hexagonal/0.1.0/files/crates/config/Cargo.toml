@@ -1,0 +1,15 @@
+[package]
+name = "config"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Environment-variable loading into typed structs. Used only by the binaries."
+
+[lints]
+workspace = true
+
+[dependencies]
+dotenvy.workspace = true
+thiserror.workspace = true

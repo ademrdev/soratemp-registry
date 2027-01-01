@@ -1,0 +1,122 @@
+id = "architecture/hexagonal"
+version = "0.1.0"
+category = "architecture"
+description = "Hexagonal (ports-and-adapters) architecture: domain + application + config crates and the website composition root, with the notes example slice in the core. Provides adapter slots, config wiring anchors (DatabaseConfig variants, loader arms, .env.example) and composition-root anchors (website imports, database match arms) that adapter components insert into. Ships ADR 0001, architecture reference and the dependency-direction checker. Depends on quality for the CI and justfile anchors its gate inserts into."
+engine = ">=0.1.0, <0.2.0"
+provides = ["slot:incoming-adapter", "slot:outgoing-adapter", "slot:config", "slot:composition-root"]
+requires = ["slot:ci-jobs", "slot:justfile-recipes"]
+
+[[depends_on]]
+id = "quality"
+version = "^0.1.0"
+
+[[ops]]
+kind = "copy"
+source = "files/Cargo.toml"
+dest = "Cargo.toml"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/domain"
+dest = "crates/domain"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/application"
+dest = "crates/application"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/config"
+dest = "crates/config"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/infrastructure/outgoing/conformance"
+dest = "crates/infrastructure/outgoing/conformance"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/AGENTS.md"
+dest = "crates/AGENTS.md"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/bins/website"
+dest = "bins/website"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/.env.example"
+dest = ".env.example"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "copy"
+source = "files/README.md"
+dest = "README.md"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/docs"
+dest = "docs"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/scripts/check-architecture.py"
+dest = "scripts/check-architecture.py"
+ownership = "tool-owned"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/ci-jobs.yml"
+dest = ".github/workflows/ci.yml"
+marker = "architecture/hexagonal:ci-jobs"
+anchor = "ci-jobs"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/just-recipes.just"
+dest = "justfile"
+marker = "architecture/hexagonal:just-recipes"
+anchor = "justfile-recipes"
+comment = "#"
+ownership = "shared-structured"
+
+[[generators]]
+name = "adapter"
+description = "Empty hexagonal adapter crate under crates/infrastructure/<direction>/<name>, added to the workspace members. Wire it into bins/website by hand."
+
+[[generators.args]]
+name = "name"
+prompt = "Adapter name (capability-implementation, e.g. email-lettre)"
+
+[[generators.args]]
+name = "direction"
+prompt = "Direction"
+choices = ["incoming", "outgoing"]
+
+[[generators.ops]]
+kind = "copy"
+source = "files/generator/adapter-crate"
+dest = "crates/infrastructure/{{arg:direction}}/{{arg:name}}"
+ownership = "handed-over"
+
+[[generators.ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.members"
+mode = "append-unique"
+value = "crates/infrastructure/{{arg:direction}}/{{arg:name}}"
+ownership = "shared-structured"

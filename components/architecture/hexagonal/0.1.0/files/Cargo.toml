@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/domain",
+    "crates/application",
+    "crates/config",
+    "crates/infrastructure/outgoing/conformance",
+    "bins/website",
+]
+
+# Every dependency version is defined exactly once, here. Member
+# crates inherit with `workspace = true` and may only add features.
+# Adapter components add their internal-crate entries and external
+# pins to this table via Soratemp toml-key operations.
+[workspace.dependencies]
+# Internal crates.
+domain = { path = "crates/domain" }
+config = { path = "crates/config" }
+
+# External crates (core only; adapters add their own pins).
+anyhow = "1.0"
+dotenvy = "0.15"
+thiserror = "2.0"
+tokio = { version = "1.55", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }
+
+[workspace.package]
+edition = "2024"
+# Project crates are never published to crates.io by default.
+publish = false
+rust-version = "1.100"
+authors = ["{{author}}"]
+
+# Code-quality rules 7 and 8 (see AGENTS.md): production code never
+# panics, and Clippy `all` + `pedantic` plus selected restriction
+# lints are warnings here and errors in CI (`-D warnings`).
+# Exceptions belong at the smallest possible scope with a written
+# reason, never as a blanket disable. Tests opt out of the panic
+# lints per crate via `#![cfg_attr(test, allow(...))]`.
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+indexing_slicing = "warn"
