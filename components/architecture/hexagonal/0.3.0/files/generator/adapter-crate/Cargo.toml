@@ -1,0 +1,18 @@
+[package]
+name = "{{arg:direction}}-{{arg:name}}"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "{{arg:direction}} adapter: {{arg:name}}."
+
+[lints]
+workspace = true
+
+[dependencies]
+# Adapters depend on domain + application (never on each other or on
+# config). Add what this adapter actually uses, inheriting versions
+# from the root workspace table, e.g.:
+# application.workspace = true
+# domain.workspace = true

@@ -1,0 +1,14 @@
+[package]
+name = "outgoing-conformance"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Test-support: shared repository conformance suite run by every outgoing adapter."
+
+[lints]
+workspace = true
+
+[dependencies]
+domain.workspace = true
