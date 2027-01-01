@@ -1,0 +1,56 @@
+# Soratemp registry
+
+> External, static-file component registry for the Soratemp project
+> generator. Components are declarative data (component.toml manifest
+> + files/ payload); the CLI composes them into a project and never
+> executes component code. index.json lists every component version
+> with SHA-256 checksums for every file.
+
+## Layout
+
+- index.json: schema 1; categories (architecture is exclusive and
+  required), blocklist, components with versions and file checksums.
+- components/<id>/<version>/component.toml: manifest (id may contain
+  `/`, e.g. architecture/hexagonal).
+- components/<id>/<version>/files/**: payload.
+- tools/build_index.py: validate manifests and rebuild index.json.
+
+## Manifest essentials
+
+- Fields: id, version, category, description, engine range,
+  provides/requires capability slots, options, depends_on, ops,
+  generators.
+- Op kinds: copy (tool-owned | handed-over | shared-structured),
+  marker-block (insert at a seeded `soratemp:anchor` line; marker ids
+  prefixed with the component id), toml-key (append-unique | set),
+  json-merge.
+- Placeholders: {{project_name}}, {{author}}, {{option:<name>}},
+  {{arg:<name>}} in payload text, dest paths and op values. Binary
+  payload is copied verbatim.
+- Shared files have one skeleton owner; other components only use
+  marker-block/toml-key/json-merge ops on them.
+
+## Components (0.1.0 unless noted)
+
+- quality (0.1.0, 0.2.0): CI/justfile skeletons + anchors, deny/
+  clippy/toolchain config, AGENTS.md, docs skeleton. 0.2.0 adds typos
+  CI job and recipe inside its marker blocks.
+- architecture/hexagonal: domain/application/config crates, website
+  composition root, notes slice core, ADR 0001, architecture checker,
+  generate adapter. Provides slot:incoming-adapter,
+  slot:outgoing-adapter, slot:config, slot:composition-root.
+- http-axum: Axum incoming adapter, problem+json, ts-rs types,
+  embed-web. Provides slot:incoming-http.
+- sqlite-relora / postgres-relora: Relora outgoing adapters with
+  migrations and conformance tests; wire config variant, loader arm,
+  .env.example and website match arm. Both can coexist.
+- sveltekit-web: SvelteKit SPA in web/; user runs pnpm install.
+
+## Rules for agents
+
+- Published versions are immutable; never edit a released version
+  directory. Add components/<id>/<new-version>/ instead.
+- After any change run: python3 tools/build_index.py
+  (validation + checksums + deterministic index.json; --check fails
+  if the index is stale).
+- Read AGENTS.md before authoring a component or version.

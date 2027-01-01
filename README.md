@@ -1,0 +1,79 @@
+# Soratemp registry
+
+The external component registry for [Soratemp](../soratemp): static
+files only — an `index.json` plus versioned, declarative components
+that the Soratemp CLI composes into a project. No server, no code
+execution: a component is a `component.toml` manifest declaring file
+operations (copy, marker-block, toml-key, json-merge) over a `files/`
+payload, and every file is SHA-256 checksummed in the index.
+
+## Try it
+
+Point the CLI at this directory as a `file://` registry:
+
+```sh
+soratemp init my-app --registry file:///path/to/soratemp-registry \
+  --architecture architecture/hexagonal \
+  --add quality@0.1.0 --add http-axum --add sqlite-relora --add sveltekit-web
+cd my-app
+cp .env.example .env
+just dev-api        # API on 127.0.0.1:3000
+cd web && pnpm install && pnpm dev   # frontend, /api proxied
+```
+
+Later, in the generated project:
+
+```sh
+soratemp add postgres-relora   # wires a second database backend in
+soratemp check                 # are newer component versions available?
+soratemp update quality        # apply one, preserving your edits
+soratemp generate adapter email-lettre outgoing
+```
+
+## Components
+
+| Id | Category | What it gives you |
+| --- | --- | --- |
+| `quality` | quality | CI + justfile skeletons with anchors, cargo-deny/clippy/toolchain config, `AGENTS.md`, `docs/` skeleton, docs checker. 0.2.0 adds a typos spell-check job + recipe. |
+| `architecture/hexagonal` | architecture | Domain/application/config crates, website composition root, notes example slice in the core, ADR 0001, architecture checker, `generate adapter`. Provides the adapter/config/composition-root slots other components wire into. |
+| `http-axum` | http | Axum incoming adapter: notes JSON API, health/readiness, RFC 9457 problem+json, auth seam, ts-rs types, embedded static serving. |
+| `sqlite-relora` | database | SQLite outgoing adapter (Relora): repository, migrations, conformance tests; default backend, no external service. |
+| `postgres-relora` | database | PostgreSQL outgoing adapter (Relora): repository, migrations, CI database job. Coexists with SQLite; `APP_DATABASE_KIND` selects. |
+| `sveltekit-web` | web | SvelteKit static SPA in `web/` over the typed API client. Run `pnpm install` in `web/` after generating. |
+
+The notes example is one vertical slice split honestly across the
+architecture, HTTP, database and web components: replace it with your
+first real feature; do not build on top of it. There is no
+`example = false` option in these versions — the slice is the core's
+content, and removing it is a deliberate edit, not a toggle.
+
+Known gaps in this version set: no CLI/migrate component yet
+(migrations are explicit via the adapter migrator types and tests;
+the website never migrates on startup), and no Playwright e2e in
+`sveltekit-web`.
+
+## How composition works
+
+Every shared file has exactly one skeleton owner. Other components
+touch it only through declared operations:
+
+- **marker-block** — insert/replace a delimited block at an anchor
+  line the skeleton seeds (CI jobs, justfile recipes, Rust wiring
+  arms, `.env.example` entries). Your edits outside blocks survive
+  updates; edits inside a block conflict instead of being clobbered.
+- **toml-key** — append to arrays (`workspace.members`) or set keys
+  (dependency pins) in `Cargo.toml` files.
+- **copy** — whole files/trees, `tool-owned` (updated, conflicts on
+  your edits), `handed-over` (yours after generation, never updated)
+  or `shared-structured` (skeletons carrying anchors).
+
+Compatibility is capability matching, not hardcoded architecture
+names: components declare `provides`/`requires` slots (for example
+`slot:incoming-adapter`), and the architecture category is exclusive
+and required — exactly one architecture per project.
+
+## Authoring
+
+See `AGENTS.md`. Short version: published versions are immutable,
+add a new version directory, run `python3 tools/build_index.py`,
+commit the regenerated `index.json` with it.
