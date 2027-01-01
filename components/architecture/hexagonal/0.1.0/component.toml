@@ -8,7 +8,7 @@ requires = ["slot:ci-jobs", "slot:justfile-recipes"]
 
 [[depends_on]]
 id = "quality"
-version = "^0.1.0"
+version = ">=0.1.0, <1.0.0"
 
 [[ops]]
 kind = "copy"

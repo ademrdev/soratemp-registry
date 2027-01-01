@@ -22,7 +22,7 @@
           "version": "0.1.0",
           "path": "components/architecture/hexagonal/0.1.0",
           "files": {
-            "component.toml": "cbe42bea6bc740da2f9205528ef9bdd4c01ffaee2ff2a3a24c471c10872c672b",
+            "component.toml": "2de29a7366732ef1b3f0f11750ecb77fb3d0e01c500c6177f029ccd14226a397",
             "files/.env.example": "a6c2eed1fddb704d47083c96ada25cb30fe03c8d8133df1f672def28dec26565",
             "files/Cargo.toml": "b5b30faa01b9daa0dc795be572f2e62475aee592045276c0d9436e4c38055433",
             "files/README.md": "9ff3f35ecbca7d646e2d25d3ef5f9fa47f99b70036322d431f489dc40223cdc1",
@@ -99,7 +99,7 @@
           "version": "0.1.0",
           "path": "components/http-axum/0.1.0",
           "files": {
-            "component.toml": "96f41c0f5bded8524415df22fb5ad856742a5babef752feece01b46b0f86e75a",
+            "component.toml": "599fe0a9d7dde712613aa4e51811c612f83eb23be1fde20dc2337d6227b32c0f",
             "files/blocks/just-recipes.just": "8554dd895eec5d2df50c75b8cc60471df90ad07c509e094be30fb0f49c2bb379",
             "files/blocks/website-imports.rs": "f7ce484d74600c8814c072f33caac517637527e9cda5e7ace984544d7b10747d",
             "files/crates/infrastructure/incoming/http-axum/Cargo.toml": "32612220d985abe3167161b6a0467f6adb20b69aed3bc6c4be1862bc0b6a12d1",
@@ -149,7 +149,7 @@
           "version": "0.1.0",
           "path": "components/postgres-relora/0.1.0",
           "files": {
-            "component.toml": "15bea31b4c067b815b8d114e9eb1b4f0ab904b735613a36efba2fd9be613b8c5",
+            "component.toml": "5fa70a7a30257ec9f9ede5688578e41e55f59f554aa16947105f674f8550080e",
             "files/blocks/ci-jobs.yml": "58be040fddb704547fb78b88597e59f386f9d54e544dfbbe48b0f47858eb9cc0",
             "files/blocks/config-loader-arm.rs": "c0588e5e66abdde272a42f88fd8438ba79dd2803e4ea953717bc232b9e0a537f",
             "files/blocks/config-loader-tests.rs": "5527668dca28cd328c5588b72eba23953c5f69b1400eaa3a6a8f63763bc16786",
@@ -234,7 +234,7 @@
           "version": "0.1.0",
           "path": "components/sqlite-relora/0.1.0",
           "files": {
-            "component.toml": "35bbd2a2686642e8018279dba16e0492b87e4f113ee028d66575ac0cbd06ee81",
+            "component.toml": "7c4b0d9475c7fe04e9e7857175db49beac1d7d984035e0f67951ad102fa48f9b",
             "files/blocks/config-loader-arm.rs": "4de4229a789082ec15f264fa02b608af89d3b43b869016d1b62684d7c6032c39",
             "files/blocks/config-loader-tests.rs": "bc4187bf7c6a3dd8b561e7e2189d16a72d5abb07ffe22958ebd8914cc693d889",
             "files/blocks/config-variant.rs": "028c91aef97d8bf9598f1b65f6be846a7be69e5a47402d43f1e7d74002476022",
@@ -269,7 +269,7 @@
           "version": "0.1.0",
           "path": "components/sveltekit-web/0.1.0",
           "files": {
-            "component.toml": "bc8275e0f6411ed66daecbc71e78ae252203f47ed794fa154a3693159c8e2ea0",
+            "component.toml": "ca1fc61c7203499485ce67a4226498b97d10b31082a55237704d34ca543cc459",
             "files/blocks/ci-jobs.yml": "0bc0a97fb9f23713984379a022e1998f8da33d42e2201905b4735a0dfad625d1",
             "files/blocks/just-recipes.just": "6c822b3df100007aaaa09e90ea91a2064f2073817b501ecfcfa41abcc0ee4faa",
             "files/web/.gitignore": "b63a6f0a7f185dde1153cc1914fb7ab13977c7a584f813c897db4bd6709ff778",

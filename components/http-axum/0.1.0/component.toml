@@ -8,11 +8,11 @@ requires = ["slot:incoming-adapter", "slot:composition-root", "slot:justfile-rec
 
 [[depends_on]]
 id = "architecture/hexagonal"
-version = "^0.1.0"
+version = ">=0.1.0, <1.0.0"
 
 [[depends_on]]
 id = "quality"
-version = "^0.1.0"
+version = ">=0.1.0, <1.0.0"
 
 [[ops]]
 kind = "copy"
