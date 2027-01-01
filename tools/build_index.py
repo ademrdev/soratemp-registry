@@ -25,6 +25,8 @@ Validation failures exit 1 with every problem listed:
   toml-key or json-merge ops)
 - depends_on targets exist; every `requires` capability is provided
   by at least one component in the registry
+- `next_steps`, when present, is a list of strings; generator arg
+  `format`, when present, is kebab-case, snake_case or identifier
 - placeholders in payload text are known: {{project_name}},
   {{author}}, {{option:<name>}}, {{arg:<name>}} (GitHub Actions
   ${{ ... }} expressions are allowed verbatim)
@@ -47,12 +49,14 @@ CATEGORIES = {
     "architecture": {"exclusive": True, "required": True},
     "quality": {},
     "http": {},
+    "cli": {},
     "database": {},
     "web": {},
 }
 OP_KINDS = {"copy", "marker-block", "toml-key", "json-merge"}
 OWNERSHIP = {"tool-owned", "handed-over", "shared-structured"}
 OPTION_TYPES = {"bool", "string", "select"}
+ARG_FORMATS = {"kebab-case", "snake_case", "identifier"}
 VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 PLACEHOLDER_RE = re.compile(r"\{\{([^}]*)\}\}")
 GITHUB_EXPR_PREFIXES = ("github.", "runner.", "secrets.", "matrix.", "needs.", "env.", "vars.", "inputs.")
@@ -188,6 +192,17 @@ def main() -> int:
                               f"{option.get('type')!r}")
             if option.get("type") == "select" and not option.get("choices"):
                 errors.append(f"{label}: select option {option.get('name')!r} needs choices")
+        next_steps = manifest.get("next_steps")
+        if next_steps is not None and not (
+                isinstance(next_steps, list)
+                and all(isinstance(step, str) for step in next_steps)):
+            errors.append(f"{label}: next_steps must be a list of strings")
+        for generator in manifest.get("generators", []):
+            for arg in generator.get("args", []):
+                if "format" in arg and arg["format"] not in ARG_FORMATS:
+                    errors.append(f"{label}: generator {generator.get('name')!r} "
+                                  f"arg {arg.get('name')!r} has unknown format "
+                                  f"{arg['format']!r} (known: {sorted(ARG_FORMATS)})")
 
         validate_ops(manifest, version_dir, label, errors, copy_dests)
         provided.update(manifest.get("provides", []))
