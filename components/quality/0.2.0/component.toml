@@ -1,0 +1,84 @@
+id = "quality"
+version = "0.2.0"
+category = "quality"
+description = "Quality gates, plus a typos spell-check CI job and `just typos` recipe inside the quality marker blocks. Everything else identical to 0.1.0."
+engine = ">=0.1.0, <0.2.0"
+provides = ["slot:ci-jobs", "slot:justfile-recipes"]
+
+[[ops]]
+kind = "copy"
+source = "files/ci.yml"
+dest = ".github/workflows/ci.yml"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/ci-jobs.yml"
+dest = ".github/workflows/ci.yml"
+marker = "quality:ci-jobs"
+anchor = "ci-jobs"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "copy"
+source = "files/justfile"
+dest = "justfile"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/just-recipes.just"
+dest = "justfile"
+marker = "quality:just-recipes"
+anchor = "justfile-recipes"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "copy"
+source = "files/deny.toml"
+dest = "deny.toml"
+ownership = "tool-owned"
+
+[[ops]]
+kind = "copy"
+source = "files/clippy.toml"
+dest = "clippy.toml"
+ownership = "tool-owned"
+
+[[ops]]
+kind = "copy"
+source = "files/rust-toolchain.toml"
+dest = "rust-toolchain.toml"
+ownership = "tool-owned"
+
+[[ops]]
+kind = "copy"
+source = "files/.editorconfig"
+dest = ".editorconfig"
+ownership = "tool-owned"
+
+[[ops]]
+kind = "copy"
+source = "files/.gitignore"
+dest = ".gitignore"
+ownership = "tool-owned"
+
+[[ops]]
+kind = "copy"
+source = "files/AGENTS.md"
+dest = "AGENTS.md"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/docs"
+dest = "docs"
+ownership = "handed-over"
+
+[[ops]]
+kind = "copy"
+source = "files/scripts/check-docs.py"
+dest = "scripts/check-docs.py"
+ownership = "tool-owned"

@@ -1,0 +1,23 @@
+# Rust
+/target
+**/*.rs.bk
+
+# Local environment and data (never commit secrets or databases)
+.env
+.env.*
+!.env.example
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Web (SvelteKit / pnpm)
+node_modules/
+web/build/
+web/.svelte-kit/
+web/test-results/
+web/playwright-report/
+
+# ts-rs default export directory; committed types live in
+# web/src/lib/api/generated/ (see `just gen-types`)
+crates/**/bindings/

@@ -1,0 +1,13 @@
+# Task runner recipes. Thin by design: each recipe delegates to cargo or to
+# a pnpm script in web/package.json, so CI and local runs cannot drift apart.
+# Run `just` (or `just --list`) to see everything.
+#
+# One-time local tooling:
+#   cargo install cargo-nextest   # test runner used by `just check`
+#   cargo install cargo-audit cargo-deny   # for `just audit` / `just deny`
+
+# List available recipes.
+default:
+    @just --list
+
+# soratemp:anchor justfile-recipes

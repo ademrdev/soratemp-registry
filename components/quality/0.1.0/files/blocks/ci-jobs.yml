@@ -1,0 +1,39 @@
+  rust:
+    name: Rust (fmt, clippy, test, audit, deny, doc)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust 1.101.0
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.101.0
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Install cargo tools
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest,cargo-audit,cargo-deny,cargo-machete
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo nextest run --workspace
+      - name: Unused dependencies
+        run: cargo machete
+      - name: Documentation (warnings are errors)
+        run: cargo doc --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: Security audit
+        run: cargo audit
+      - name: Licence and dependency policy
+        run: cargo deny check
+
+  docs:
+    name: Docs (frontmatter and links)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Documentation checks
+        run: python3 scripts/check-docs.py
