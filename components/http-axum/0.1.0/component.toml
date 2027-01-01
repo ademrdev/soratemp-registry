@@ -1,0 +1,167 @@
+id = "http-axum"
+version = "0.1.0"
+category = "http"
+description = "Axum HTTP incoming adapter: notes JSON API, health and readiness endpoints, RFC 9457 problem+json errors with correlation IDs, auth seam, ts-rs DTO types, and embedded SvelteKit static serving behind the embed-web feature. Wires its imports into the website composition root; a database component supplies the match arm that calls serve()."
+engine = ">=0.1.0, <0.2.0"
+provides = ["slot:incoming-http"]
+requires = ["slot:incoming-adapter", "slot:composition-root", "slot:justfile-recipes"]
+
+[[depends_on]]
+id = "architecture/hexagonal"
+version = "^0.1.0"
+
+[[depends_on]]
+id = "quality"
+version = "^0.1.0"
+
+[[ops]]
+kind = "copy"
+source = "files/crates/infrastructure/incoming/http-axum"
+dest = "crates/infrastructure/incoming/http-axum"
+ownership = "handed-over"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/website-imports.rs"
+dest = "bins/website/src/main.rs"
+marker = "http-axum:website-imports"
+anchor = "hexagonal:website-imports"
+comment = "//"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "marker-block"
+source = "files/blocks/just-recipes.just"
+dest = "justfile"
+marker = "http-axum:just-recipes"
+anchor = "justfile-recipes"
+comment = "#"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.members"
+mode = "append-unique"
+value = "crates/infrastructure/incoming/http-axum"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.incoming-http-axum"
+mode = "set"
+value = "{ path = \"crates/infrastructure/incoming/http-axum\" }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.application"
+mode = "set"
+value = "{ path = \"crates/application\" }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.axum"
+mode = "set"
+value = "\"0.8.9\""
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.jiff"
+mode = "set"
+value = "\"1.1\""
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.mime_guess"
+mode = "set"
+value = "\"2.0\""
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.rust-embed"
+mode = "set"
+value = "\"8.14\""
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.serde"
+mode = "set"
+value = "{ version = \"1.0.230\", features = [\"derive\"] }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.serde_json"
+mode = "set"
+value = "\"1.0\""
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.tower"
+mode = "set"
+value = "{ version = \"0.5\", features = [\"util\"] }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.tower-http"
+mode = "set"
+value = "{ version = \"0.7.1\", features = [\"compression-br\", \"compression-gzip\"] }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.ts-rs"
+mode = "set"
+value = "\"12.0\""
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "Cargo.toml"
+key = "workspace.dependencies.uuid"
+mode = "set"
+value = "{ version = \"1.30\", features = [\"v4\"] }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "bins/website/Cargo.toml"
+key = "dependencies.application"
+mode = "set"
+value = "{ workspace = true }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "bins/website/Cargo.toml"
+key = "dependencies.incoming-http-axum"
+mode = "set"
+value = "{ workspace = true }"
+ownership = "shared-structured"
+
+[[ops]]
+kind = "toml-key"
+dest = "bins/website/Cargo.toml"
+key = "features.embed-web"
+mode = "append-unique"
+value = "incoming-http-axum/embed-web"
+ownership = "shared-structured"

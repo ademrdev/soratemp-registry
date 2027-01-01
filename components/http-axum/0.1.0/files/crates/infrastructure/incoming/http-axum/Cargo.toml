@@ -1,0 +1,40 @@
+[package]
+name = "incoming-http-axum"
+version = "0.1.0"
+publish.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "HTTP incoming adapter: Axum routes, boundary DTOs, embedded web assets."
+
+[lints]
+workspace = true
+
+[features]
+# Embeds the SvelteKit static build (web/build) into the binary.
+# Off by default so backend tests and Clippy never require a web
+# build; the website binary enables it for deployment.
+embed-web = ["dep:rust-embed"]
+
+[dependencies]
+application.workspace = true
+axum.workspace = true
+domain.workspace = true
+jiff.workspace = true
+mime_guess.workspace = true
+rust-embed = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+axum.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tower.workspace = true
+uuid.workspace = true
