@@ -1,0 +1,50 @@
+  web:
+    name: Web (lint, format, check, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pnpm (version from packageManager)
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - name: Install Node 26
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Format check
+        run: pnpm format:check
+      - name: Type and Svelte check
+        run: pnpm check
+      - name: Unit tests
+        run: pnpm test
+      - name: Production build
+        run: pnpm build
+
+  types:
+    name: TypeScript types in sync with the Rust DTOs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust 1.101.0
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.101.0
+      - uses: Swatinem/rust-cache@v2
+      - name: Generated types are in sync
+        run: |
+          TS_RS_EXPORT_DIR="$GITHUB_WORKSPACE/web/src/lib/api/generated" \
+            cargo test -p incoming-http-axum export_bindings
+          if [ -n "$(git status --porcelain -- web/src/lib/api/generated)" ]; then
+            echo "::error::Generated TypeScript types drifted from the Rust DTOs. Run 'just gen-types' and commit the result."
+            git diff -- web/src/lib/api/generated
+            exit 1
+          fi
